@@ -1,0 +1,22 @@
+.lab { width: min(100%, 920px); margin: 0 auto; padding: 8px; display: grid; gap: 12px; overflow-wrap: anywhere; }
+.lab h1, .lab h2, .lab h3 { font-family: var(--font-title); margin: 0; font-weight: 400; }
+.lab h1 { font-size: 24px; line-height: 1.3; }
+.lab h2 { font-size: 20px; }
+.lab h3 { font-size: 17px; }
+.section { background: var(--color-surface); border-radius: 14px; padding: 8px; display: grid; gap: 8px; min-width: 0; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 128px), 1fr)); gap: 8px; }
+.grid > a, .control { display: flex; align-items: center; justify-content: center; padding: 6px; min-height: 48px; color: var(--color-forest-deep); border: 1px solid var(--color-edge); border-radius: 14px; text-align: center; text-decoration: none; gap: 8px; }
+.palette { display: grid; grid-template-columns: repeat(auto-fit, minmax(72px, 1fr)); gap: 6px; }
+.swatch { display: grid; gap: 3px; text-align: center; min-width: 0; }
+.swatch span { display: block; height: 44px; border: 1px solid var(--color-edge); border-radius: 8px; }
+.faces { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; justify-content: center; }
+.face { display: grid; justify-items: center; }
+.samples { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+.samples > div { max-width: 100%; min-width: 0; }
+.boardShell { max-width: 100%; min-width: 0; margin-inline: auto; }
+.control > input { width: 22px; height: 22px; accent-color: var(--color-forest); }
+/* Grid의 min-content 크기가 넓은 실로폰 견본을 모바일 화면 밖까지 밀지 않도록 한다. */
+.lab { box-sizing: border-box; grid-template-columns: minmax(0, 1fr); }
+.section { grid-template-columns: minmax(0, 1fr); }
+.samples { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,304px),1fr)); }
+.samples > div { width: 100%; }
