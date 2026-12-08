@@ -1,0 +1,76 @@
+@import "tailwindcss";
+
+/*
+ * 펜타 판다의 바탕 디자인 (설계서 9.1절의 색, 9.7절의 글꼴).
+ * 색과 글꼴은 여기의 변수로만 쓴다. 부품 안에 색 값을 직접 적지 않는다.
+ */
+
+/* ♭과 ♯ 두 글자만 담은 글꼴. 글꼴 목록의 맨 앞에 두고, 범위를 주어 이 두 글자에만 쓰이게 한다 */
+@font-face {
+  font-family: "Penta Music";
+  src: url("/fonts/noto-music-flat-sharp.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range: U+266D, U+266F;
+}
+
+/*
+ * static을 붙여 변수를 늘 내보낸다. 붙이지 않으면 Tailwind는 쓰인 변수만 내보내서,
+ * SVG 도형에 var(--color-…)로만 쓴 색이 빠질 수 있다.
+ */
+@theme static {
+  /* 색 '대나무 숲' (9.1절). 밝은 화면만 만든다 */
+  --color-paper: #f5f1e3; /* 바탕 */
+  --color-surface: #ffffff; /* 면: 카드, 말풍선, 보기 단추 */
+  --color-ink: #1f2a24; /* 글자 */
+  --color-ink-soft: #55655c; /* 보조 글자 */
+  --color-forest: #2e7d5b; /* 숲: 주 단추, 강조 글자(면 위), 틀의 테두리 */
+  --color-forest-deep: #1f5c43; /* 짙은 숲: 눌린 단추, 바탕 위의 강조 글자 */
+  --color-ok: #1e7a4c; /* 맞음 */
+  --color-no: #b4432f; /* 틀림 */
+  --color-flag: #d9452b; /* 깃발 */
+  --color-blue: #2f6fd0; /* 파랑: 파란 막대 */
+  --color-bar-front: #e9d9a0; /* 앞줄 막대(선 것) */
+  --color-bar-front-down: #f3edd6; /* 누운 앞줄 막대 */
+  --color-bar-back: #3b3a36; /* 뒷줄 막대(선 것) */
+  --color-bar-back-down: #c9c5ba; /* 누운 뒷줄 막대 */
+  --color-edge: #7a6a4f; /* 테두리, 잠금 표시 */
+  --color-star: #b8860b; /* 별, 죽순의 테두리. 면 위에만 그린다 */
+  --color-tonic: #c8643c; /* 토닉의 털빛 */
+  --color-off: #ddd8c6; /* 꺼진 단추의 바탕. 투명도 대신 단색으로 그린다 */
+  --color-off-ink: #6f7b73; /* 꺼진 단추의 글자 */
+
+  /* 글꼴 (9.7절). font-title, font-body, font-label로 쓴다 */
+  --font-title: "Penta Music", "Jua", "Gowun Dodum", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+  --font-body: "Penta Music", "Gowun Dodum", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+  --font-label: "Penta Music", "Fredoka", "Jua", sans-serif;
+}
+
+/* display를 정한 요소에는 hidden 속성이 듣지 않는다 (13.4절) */
+[hidden] {
+  display: none !important;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 22px;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  /* 두 번 눌러 커지는 동작과 화면 끝에서 당겨지는 동작을 막는다 (14.2절) */
+  touch-action: manipulation;
+  overscroll-behavior: none;
+}
+
+button {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}

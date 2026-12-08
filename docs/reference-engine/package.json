@@ -1,0 +1,16 @@
+{
+  "name": "penta-panda-reference-engine",
+  "version": "1.0.0",
+  "private": true,
+  "description": "펜타 판다 규칙 엔진(참조용)과 검증 시험",
+  "type": "module",
+  "scripts": {
+    "test": "tsc --noEmit && vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "^22",
+    "typescript": "^5",
+    "vitest": "^5.1.2"
+  }
+}
